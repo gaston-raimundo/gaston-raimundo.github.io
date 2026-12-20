@@ -39,7 +39,7 @@ const problems = [
 
 const includes = [
   "Diagnóstico de fuentes de datos, procesos y reportes actuales.",
-  "Integración con ERP, bases SQL Server, sistemas de planta (PLC, SCADA) y archivos existentes.",
+  "Integración con el ERP, las bases de datos, los sistemas de planta y los archivos existentes.",
   "Automatización de la captura y la consolidación: sin carga manual ni copiar y pegar.",
   "Modelo de datos único, con las definiciones de cada KPI acordadas entre áreas.",
   "Tableros de control y reportes por rol: operarios, supervisores, gerencia y dirección.",
@@ -58,8 +58,8 @@ const faq = [
     a: "No. Las pymes son las que más tiempo pierden armando reportes a mano, y por eso son las que más ganan cuando ese trabajo se automatiza. El alcance se adapta: se puede empezar por un solo proceso, como la programación de producción o los KPIs de un área, y crecer por fases.",
   },
   {
-    q: "¿Qué herramienta de BI usan? ¿Power BI?",
-    a: "Elegimos la herramienta después de entender el problema. Si tu empresa ya usa una herramienta de visualización, la alimentamos con datos automatizados y confiables. Si no, construimos tableros web propios que no requieren licencias por usuario. Lo importante no es la herramienta sino que los datos lleguen solos y sean correctos.",
+    q: "¿Hay que cambiar la herramienta de tableros que ya usamos?",
+    a: "No. Si tu empresa ya usa una, la alimentamos con datos automatizados y confiables. Si no, construimos tableros web propios que no requieren licencias por usuario. Lo importante es que los datos lleguen solos y sean correctos.",
   },
   {
     q: "¿En qué se diferencia de contratar un tablero?",

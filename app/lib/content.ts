@@ -55,13 +55,13 @@ export const services: Service[] = [
     tag: "FAKTORI",
     title: "Monitoreo de planta en tiempo real",
     short:
-      "PLCs y sensores conectados a un tablero web, una app móvil y pantallas de planta, con alertas automáticas.",
+      "Equipos y sensores de planta conectados a un tablero web, una app móvil y pantallas de planta, con alertas automáticas.",
     hero: {
       title: "Ver lo que pasa en la planta mientras pasa.",
-      text: "Faktori conecta los PLCs y sensores que ya tenés con un tablero web, una app móvil y pantallas de planta. La gerencia deja de esperar el informe del día siguiente.",
+      text: "Faktori conecta los equipos y sensores que ya tenés con un tablero web, una app móvil y pantallas de planta. La gerencia deja de esperar el informe del día siguiente.",
     },
     forWho:
-      "Gerencias de producción y mantenimiento con PLCs y sensores cuyos datos hoy no ve nadie hasta que llega el informe.",
+      "Gerencias de producción y mantenimiento con equipos y sensores cuyos datos hoy no ve nadie hasta que llega el informe.",
     symptoms: [
       {
         title: "Los datos están, pero nadie los ve",
@@ -77,25 +77,25 @@ export const services: Service[] = [
       },
     ],
     deliverables: [
-      "Ingesta automática de PLCs y sensores por OPC UA.",
-      "Tablero web y app móvil con KPIs, telemetría en vivo y estado de líneas.",
+      "Captura automática de los datos de equipos y sensores.",
+      "Tablero web y app móvil con KPIs, datos en vivo y estado de líneas.",
       "Alertas automáticas: temperatura, vibración, falta de datos.",
       "Modo kiosco para pantallas de planta.",
       "Histórico para reportes y análisis.",
     ],
-    flow: ["PLC / OPC UA", "Kafka", "Spark", "Cassandra", "App y tablero"],
+    flow: ["Equipos y sensores", "Captura", "Validación", "Historial", "Tablero y app"],
     flowNote:
-      "El sistema lee los equipos, procesa los datos en tiempo real y los muestra a cada rol. No escribe nada en los PLCs.",
+      "El sistema lee los equipos, procesa los datos en tiempo real y los muestra a cada rol. No escribe nada en los equipos.",
     technical: [
-      "Ingesta: lectura por OPC UA hacia Apache Kafka.",
-      "Procesamiento: Spark Structured Streaming valida y guarda cada lectura; un proceso diario arma los resúmenes por hora.",
-      "Almacenamiento: Cassandra para el estado actual y Parquet para el histórico.",
-      "Acceso: API REST y WebSocket, que también evalúa las alertas; app web y móvil (React Native).",
-      "Despliegue con Docker en tus servidores.",
+      "Captura: se leen los equipos que ya existen, sin modificarlos.",
+      "Validación: cada lectura se controla antes de guardarse; un proceso diario arma los resúmenes por hora.",
+      "Historial: el estado actual siempre a mano y el histórico completo para reportes.",
+      "Avisos y consulta: alertas por límite y por falta de datos, en la web, el teléfono y las pantallas.",
+      "Instalación en tus servidores.",
     ],
     caseId: "C3",
     limits:
-      "Faktori es de visibilidad, no de control: no escribe setpoints ni reemplaza un SCADA. Lee sus datos y los lleva a la gerencia.",
+      "Faktori es de visibilidad, no de control: no cambia parámetros de los equipos ni reemplaza un SCADA. Lee sus datos y los lleva a la gerencia.",
   },
   {
     id: "S2",
@@ -128,17 +128,17 @@ export const services: Service[] = [
       "Aplicación web con base de datos que reemplaza las hojas de cálculo de programación.",
       "Motor de fórmulas configurable: la lógica de la hoja, auditada y documentada.",
       "Teórico vs. real, tablero y reportes con gráficos.",
-      "Análisis histórico, inventario e importación por CSV.",
+      "Análisis histórico, inventario e importación de archivos.",
       "Usuarios con roles y autogestión de contraseñas.",
       "Manual de usuario y despliegue en tus servidores.",
     ],
-    flow: ["Carga e importación CSV", "Motor de fórmulas", "Base de datos", "Tablero y reportes"],
+    flow: ["Carga e importación", "Motor de fórmulas", "Base de datos", "Tablero y reportes"],
     flowNote:
       "Los datos se cargan una vez; el sistema calcula el plan, guarda el histórico y arma los reportes.",
     technical: [
-      "Aplicación web con base de datos relacional (SQL Server o PostgreSQL).",
+      "Una sola base de datos para el plan, lo producido y el inventario.",
       "Motor de fórmulas parametrizable, con pruebas sobre los cálculos originales.",
-      "Despliegue en los servidores del cliente (por ejemplo IIS + SQL Server).",
+      "Instalación en los servidores del cliente.",
       "Roles y permisos por usuario; auditoría de cambios.",
     ],
     caseId: "C1",
@@ -171,18 +171,18 @@ export const services: Service[] = [
       },
     ],
     deliverables: [
-      "Servicio desatendido que lee la base de los equipos (por ejemplo SQL Server).",
+      "Servicio desatendido que lee los registros de los equipos.",
       "Datos de proceso por máquina y por minuto, en el formato del ERP u OEE.",
-      "Funcionamiento 100 % offline, reinicio automático y registro de actividad.",
-      "Runbook de puesta en marcha y de operación.",
+      "Funcionamiento sin internet, reinicio automático y registro de actividad.",
+      "Guía de puesta en marcha y de operación.",
     ],
     flow: ["Base de los equipos", "Servicio de captura", "Archivo o tabla de proceso", "ERP / OEE"],
     flowNote:
       "El servicio consulta la base cada minuto, arma el registro por fase de proceso y lo deja donde el ERP lo toma.",
     technical: [
-      "Lectura directa de SQL Server, sin tocar la configuración de los equipos.",
-      "Servicio en contenedor Docker con reinicio automático y tarea programada del sistema operativo.",
-      "Instalación sin internet: dependencias empaquetadas y procedimiento documentado.",
+      "Lectura directa de los registros, sin tocar la configuración de los equipos.",
+      "Servicio que arranca solo, se reinicia ante una falla y se controla de forma periódica.",
+      "Instalación sin internet: todo lo necesario viaja junto, con procedimiento documentado.",
       "Pruebas automáticas y validación contra una base de muestra.",
     ],
     caseId: "C2",
@@ -231,7 +231,7 @@ export const services: Service[] = [
     flowNote:
       "Cada responsable carga lo suyo; el sistema calcula el avance y muestra a cada rol lo que necesita.",
     technical: [
-      "Aplicación web con base de datos y autenticación por rol.",
+      "Aplicación web con base de datos y acceso por rol.",
       "Criterios, metas y plazos configurables.",
       "Exportación de reportes para reuniones de seguimiento.",
     ],
@@ -249,48 +249,48 @@ export const services: Service[] = [
     href: "/soluciones/plataforma-datos",
     title: "Plataforma de datos distribuida",
     short:
-      "Pipelines con Kafka, Spark y Cassandra, observabilidad con Grafana y despliegue on-premise o en Kubernetes.",
+      "Datos de todos tus sistemas en una sola plataforma, en tiempo real y con historial, en tus servidores o en un esquema híbrido.",
     hero: {
       title: "Procesar más datos, más rápido, sin atarte a un proveedor.",
-      text: "Diseñamos e implementamos plataformas de datos open-source, en tus servidores o en un esquema híbrido, y dejamos a tu equipo en condiciones de operarlas.",
+      text: "Diseñamos e implementamos plataformas de datos en tus servidores o en un esquema híbrido, y dejamos a tu equipo en condiciones de operarlas.",
     },
     forWho:
-      "Empresas tecnológicas o industriales que necesitan procesar volumen o eventos en tiempo real y no quieren depender de un proveedor cloud.",
+      "Empresas tecnológicas o industriales que necesitan procesar volumen o eventos en tiempo real y no quieren depender de un proveedor de nube.",
     symptoms: [
       {
         title: "Datos dispersos",
         text: "Cada sistema guarda lo suyo y cruzar información requiere exportaciones manuales.",
       },
       {
-        title: "Procesos batch nocturnos",
+        title: "Procesos que corren de noche",
         text: "Los datos de hoy se ven mañana, y si el proceso falla de noche se ven pasado mañana.",
       },
       {
-        title: "Costos cloud que crecen",
+        title: "Costos de nube que crecen",
         text: "La factura sube con cada nuevo caso de uso y migrar se vuelve cada vez más caro.",
       },
     ],
     deliverables: [
-      "Diseño e implementación de pipelines: Kafka, Spark (batch y streaming), Cassandra, Parquet / Delta.",
-      "Orquestación con Airflow.",
-      "Observabilidad con Prometheus y Grafana.",
-      "Despliegue on-premise o híbrido: Docker, Kubernetes (k3s), GitOps.",
-      "Documentación de arquitectura (ADR) y traspaso al equipo.",
+      "Captura y procesamiento de datos en tiempo real y por lotes.",
+      "Coordinación de los procesos: orden, reintentos y horarios.",
+      "Monitoreo de la plataforma, con avisos ante fallas.",
+      "Instalación en tus servidores o en un esquema híbrido.",
+      "Documentación de las decisiones y traspaso al equipo.",
     ],
-    flow: ["Fuentes", "Kafka", "Spark", "Cassandra / Parquet", "APIs y tableros"],
+    flow: ["Fuentes", "Recepción", "Procesamiento", "Historial", "Tableros y consultas"],
     flowNote:
       "Arquitectura por capas: cada pieza se puede escalar o reemplazar sin rehacer el resto.",
     technical: [
-      "Streaming: Apache Kafka y Spark Structured Streaming.",
-      "Almacenamiento: Cassandra (baja latencia) y Parquet / Delta Lake (histórico).",
-      "Orquestación: Apache Airflow.",
-      "Infraestructura: Docker, Kubernetes (k3s), GitOps; Prometheus y Grafana.",
+      "Tiempo real: cada evento se procesa cuando llega.",
+      "Almacenamiento: consulta inmediata de lo último e historial completo para análisis.",
+      "Coordinación: cada proceso corre en orden y se reintenta si falla.",
+      "Operación: instalación repetible, monitoreo y avisos.",
       "Formato de trabajo: proyecto cerrado o acompañamiento al equipo interno.",
     ],
     caseId: "C3",
     extra: {
       title: "Un laboratorio propio",
-      text: "Probamos cada arquitectura en nuestro laboratorio (Proxmox, Docker, Kubernetes, Kafka, Spark, Grafana) antes de llevarla a un cliente.",
+      text: "Probamos cada arquitectura en nuestro laboratorio antes de llevarla a un cliente.",
       href: "/tecnologia",
       cta: "Ver la página para empresas de tecnología",
     },
@@ -311,20 +311,20 @@ export const diagrams = {
   faktori: {
     eyebrow: "ARQUITECTURA",
     title: "Del equipo a la pantalla, dentro de tus servidores.",
-    text: "Cada lectura entra por OPC UA, se valida, se guarda y llega al tablero, al teléfono y a las pantallas de planta. La línea naranja es el camino de los datos en vivo.",
+    text: "Cada lectura se toma del equipo, se valida, se guarda y llega al tablero, al teléfono y a las pantallas de planta. La línea naranja es el camino de los datos en vivo.",
     src: "/diagramas/s1-faktori-web.svg",
     width: 1272,
     height: 395,
-    alt: "Arquitectura de Faktori. Los PLC y sensores se leen por OPC UA, solo lectura, y cada lectura pasa por Apache Kafka. Spark Structured Streaming la valida y la guarda en Cassandra (estado actual y últimas 24 horas) y en Parquet (histórico). Un ETL diario arma resúmenes por hora. Una API REST y WebSocket, con las alertas en PostgreSQL, alimenta el tablero web, la app móvil y el modo kiosco.",
+    alt: "Arquitectura de Faktori. Los equipos y sensores se leen sin escribir en ellos y cada lectura entra en una cola. Se valida en tiempo real y se guarda como estado actual, con las últimas 24 horas, y como histórico. Un proceso diario arma resúmenes por hora. Los datos en vivo y las alertas llegan al tablero web, la app móvil y el modo kiosco.",
   },
   plataforma: {
     eyebrow: "ARQUITECTURA DE REFERENCIA",
-    title: "Una base común para streaming y procesos por lotes.",
+    title: "Una base común para el tiempo real y los procesos por lotes.",
     text: "Es el punto de partida: en cada proyecto usamos las piezas que el volumen y el equipo justifican. La línea naranja es el camino en tiempo real.",
     src: "/diagramas/s5-plataforma-de-datos-web.svg",
     width: 1272,
     height: 599,
-    alt: "Plataforma de datos distribuida. Bases de datos, aplicaciones, eventos y archivos entran por Apache Kafka o por extracción por lotes. Spark los procesa en streaming o por lotes y los guarda en Cassandra y en Parquet o Delta. Los consumen APIs, tableros y análisis. Airflow orquesta, Prometheus y Grafana observan, y se despliega con Docker y Kubernetes.",
+    alt: "Plataforma de datos distribuida. Bases de datos, aplicaciones, eventos y archivos entran en tiempo real o por carga programada. Se procesan al llegar o por lotes y se guardan para la consulta inmediata y como historial para análisis. De ahí los toman otros sistemas, los tableros y los análisis. Toda la plataforma se coordina, se monitorea y se instala en servidores propios o en un esquema híbrido.",
   },
 } satisfies Record<string, Diagram>;
 
@@ -332,7 +332,7 @@ export const diagrams = {
 export const faktoriFeatures = [
   {
     title: "Tablero web",
-    text: "KPIs, telemetría en vivo y estado de cada línea para la gerencia y los supervisores.",
+    text: "KPIs, datos en vivo y estado de cada línea para la gerencia y los supervisores.",
   },
   {
     title: "App móvil",
@@ -352,7 +352,7 @@ export const faktoriFeatures = [
   },
   {
     title: "En tu infraestructura",
-    text: "Stack open-source en tus servidores. El código y los datos quedan en tus manos.",
+    text: "Faktori se instala en tus servidores y los datos quedan ahí.",
   },
 ];
 
@@ -370,7 +370,7 @@ export interface Case {
   challenge: string;
   solution: string;
   result: string;
-  stack: string[];
+  implemented: string[];
 }
 
 // Casos anonimizados (fase 3 §3.1). Decisión 2026-11-07: todos los casos se
@@ -387,10 +387,10 @@ export const cases: Case[] = [
     challenge:
       "Fórmulas difíciles de auditar, comparación manual entre lo programado y lo producido y ningún histórico confiable.",
     solution:
-      "Una aplicación web con base de datos que replica la lógica de programación en un motor de fórmulas configurable, con teórico vs. real, inventario, análisis histórico e importación por CSV.",
+      "Una aplicación web con base de datos que replica la lógica de programación en un motor de fórmulas configurable, con teórico vs. real, inventario, análisis histórico e importación de archivos.",
     result:
       "La programación pasa a tener una sola fuente de datos, con teórico vs. real, histórico e inventario en la misma aplicación, instalada en los servidores del cliente.",
-    stack: ["Aplicación web", "SQL Server", "IIS", "Motor de fórmulas"],
+    implemented: ["Motor de fórmulas", "Teórico vs. real", "Histórico", "Inventario"],
   },
   {
     id: "C2",
@@ -406,23 +406,23 @@ export const cases: Case[] = [
       "Un servicio desatendido que lee la base de los equipos cada minuto y genera los datos de proceso por máquina en el formato que pide el ERP. Se instala sin conexión y se reinicia solo.",
     result:
       "El total cargado a mano se reemplaza por un registro automático por máquina y por minuto, sin depender de internet.",
-    stack: ["SQL Server", "Python", "Docker", "Instalación offline"],
+    implemented: ["Lectura automática", "Registro por minuto", "Entrega al ERP", "Instalación sin internet"],
   },
   {
     id: "C3",
     service: "S1",
     where: "Planta frutícola · EE.UU.",
     title: "Monitoreo en tiempo real",
-    short: "Pipeline de datos industriales y app con alertas y modo kiosco.",
+    short: "Datos de los equipos en vivo y app con alertas y modo kiosco.",
     context:
-      "Planta frutícola en Estados Unidos con PLCs y sensores en varias líneas.",
+      "Planta frutícola en Estados Unidos con equipos y sensores en varias líneas.",
     challenge:
       "Dar a supervisores y gerencia una vista en vivo del estado de las líneas sin reemplazar los equipos ni el sistema de control existente.",
     solution:
-      "Pipeline OPC UA → Kafka → Spark → Cassandra, con histórico en Parquet, y una app web y móvil con KPIs, alertas automáticas y modo kiosco para pantallas de planta.",
+      "Captura de los equipos, validación en tiempo real e histórico, con una app web y móvil con KPIs, alertas automáticas y modo kiosco para pantallas de planta.",
     result:
       "La operación se sigue en tiempo real desde la planta, la oficina o el teléfono, con alertas cuando algo sale de rango.",
-    stack: ["OPC UA", "Kafka", "Spark", "Cassandra", "React Native"],
+    implemented: ["Captura de equipos", "Validación en tiempo real", "Alertas", "Modo kiosco"],
   },
   {
     id: "C4",
@@ -438,7 +438,7 @@ export const cases: Case[] = [
       "Una web de carga diaria de KPIs por criterio, con porcentaje de cumplimiento, tareas demoradas con justificación y avance contra el plazo.",
     result:
       "Dirección y jefes de área ven el mismo número, el mismo día, y las demoras quedan explicadas.",
-    stack: ["Aplicación web", "Base de datos", "Vistas por rol"],
+    implemented: ["Carga diaria", "Cumplimiento del plan", "Motivo de las demoras", "Vistas por rol"],
   },
 ];
 
@@ -452,8 +452,8 @@ export const pillars = [
   },
   {
     n: "02",
-    title: "Sin vendor lock-in",
-    text: "Stack open-source. Código, datos e infraestructura quedan en tus manos.",
+    title: "Sin dependencia de un proveedor",
+    text: "Lo que desarrollamos a medida, los datos y la infraestructura quedan en tus manos.",
   },
   {
     n: "03",
@@ -548,16 +548,16 @@ export const verticals: Vertical[] = [
         a: "Faktori no reemplaza al SCADA ni lo toca: lee sus datos y los lleva a la gerencia, al teléfono y a las pantallas de planta. El control sigue donde está.",
       },
       {
-        q: "¿Hay que cambiar PLCs o comprar equipos nuevos?",
-        a: "No. El sistema se conecta a los equipos que ya existen por OPC UA, o lee la base de datos donde los equipos ya registran sus eventos.",
+        q: "¿Hay que cambiar o comprar equipos?",
+        a: "No. El sistema se conecta a los equipos que ya existen o lee los registros que ya guardan.",
       },
       {
         q: "¿Funciona si el servidor de planta no tiene internet?",
-        a: "Sí. Las soluciones se instalan sin conexión, con todas sus dependencias empaquetadas, y se reinician solas si el servidor se reinicia.",
+        a: "Sí. Las soluciones se instalan sin conexión y se reinician solas si el servidor se reinicia.",
       },
       {
         q: "¿De quién es lo que se desarrolla?",
-        a: "Del cliente: código, datos, documentación e infraestructura. No hay licencias que renovar.",
+        a: "Lo que desarrollamos a medida es del cliente: código, datos, documentación e infraestructura. Faktori es un producto nuestro y se usa con licencia; los datos son siempre tuyos.",
       },
     ],
     proof: {
@@ -573,18 +573,18 @@ export const verticals: Vertical[] = [
     navLabel: "Tecnología",
     pain: "“Necesitamos procesar más datos sin que el costo se dispare.”",
     short:
-      "Diseño e implementación de plataformas de datos distribuidas, on-premise o híbridas.",
+      "Diseño e implementación de plataformas de datos distribuidas, en servidores propios o híbridas.",
     hero: {
       eyebrow: "EMPRESAS DE TECNOLOGÍA",
-      title: "Plataformas de datos que escalan sin que la cuenta cloud se dispare.",
-      text: "Para CTOs y líderes de datos de empresas de software, fintech, logística o e-commerce que necesitan streaming, volumen y control sobre su infraestructura.",
+      title: "Plataformas de datos que escalan sin que la cuenta de la nube se dispare.",
+      text: "Para CTOs y líderes de datos de empresas de software, fintech, logística o e-commerce que necesitan tiempo real, volumen y control sobre su infraestructura.",
     },
     audience:
       "CTOs y líderes de datos o plataforma de empresas de software, fintech, logística o e-commerce.",
     services: [
       {
         id: "S5",
-        text: "Diseño e implementación de pipelines batch y streaming, observabilidad y despliegue en Kubernetes.",
+        text: "Diseño e implementación de procesos de datos en tiempo real y por lotes, con monitoreo.",
       },
       {
         id: "S1",
@@ -595,7 +595,7 @@ export const verticals: Vertical[] = [
     path: [
       {
         title: "Proyecto cerrado",
-        text: "Diseño, implementación y traspaso de una plataforma o un pipeline concreto.",
+        text: "Diseño, implementación y traspaso de una plataforma o un proceso de datos concreto.",
       },
       {
         title: "Acompañamiento",
@@ -604,7 +604,7 @@ export const verticals: Vertical[] = [
     ],
     faqs: [
       {
-        q: "¿Por qué on-premise y no un servicio administrado en la nube?",
+        q: "¿Por qué en servidores propios y no un servicio administrado en la nube?",
         a: "No siempre conviene. En el diagnóstico comparamos costo, volumen y equipo disponible. Cuando el volumen es estable y alto, una plataforma propia u híbrida suele salir más barata y evita depender de un proveedor.",
       },
       {
@@ -613,7 +613,7 @@ export const verticals: Vertical[] = [
       },
       {
         q: "¿Qué queda documentado al terminar?",
-        a: "Las decisiones de arquitectura (ADR), los procedimientos de despliegue y operación, y el código en tu repositorio.",
+        a: "Las decisiones de arquitectura, los procedimientos de instalación y operación, y el código en tu repositorio.",
       },
     ],
     proof: {
@@ -668,8 +668,8 @@ export const verticals: Vertical[] = [
       },
     ],
     proof: {
-      title: "La misma tecnología, otro rubro",
-      text: "Usamos la misma base técnica de los casos industriales: captura automática, consolidación y KPIs en tiempo real. La integración con tu sistema de gestión se define en el diagnóstico.",
+      title: "Los mismos procesos, otro rubro",
+      text: "Partimos de lo mismo que en los casos industriales: captura automática, consolidación y KPIs en tiempo real. La integración con tu sistema de gestión se define en el diagnóstico.",
     },
     caseIds: ["C2", "C4"],
   },

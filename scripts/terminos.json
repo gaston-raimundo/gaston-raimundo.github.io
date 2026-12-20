@@ -1,0 +1,13 @@
+{
+  "tecnologias": [
+    "Kafka", "Spark", "Cassandra", "Parquet", "Delta Lake", "Airflow", "Grafana", "Prometheus",
+    "OPC UA", "OPC", "MQTT", "Modbus", "PLC", "PLCs", "HMI", "setpoint", "setpoints",
+    "SQL", "SQL Server", "NoSQL", "PostgreSQL", "Postgres", "TimescaleDB", "CSV", "JSON", "ETL", "dbt",
+    "Docker", "Kubernetes", "k3s", "GitOps", "IIS", "Proxmox", "Dokploy", "Linux",
+    "React", "React Native", "Expo", "Next.js", "Node.js", "Python", "TypeScript", "JavaScript", "FastAPI",
+    "API", "APIs", "API REST", "WebSocket", "Power BI", "Tableau",
+    "stack", "open-source", "open source", "código abierto", "vendor lock-in", "lock-in",
+    "pipeline", "pipelines", "streaming", "batch", "on-premise", "cloud", "runbook", "driver", "contenedor"
+  ],
+  "ofimatica": ["Excel", "Excels", "planilla", "planillas", "PowerPoint"]
+}

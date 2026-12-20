@@ -38,6 +38,7 @@ npm run lint
 
 - Casos anonimizados; sin nombres de clientes.
 - Nunca "Excel" ni "planillas" en texto visible: "hojas de cálculo". Solo se permiten en `searchMeta` (meta description/keywords).
+- Procesos, no tecnologías: se nombra qué proceso se resuelve y qué se implementa, nunca la herramienta, el producto ni el lenguaje usado. ERP, OEE y SCADA se permiten porque son del cliente. `npm run build` falla si aparece un término de `scripts/terminos.json`.
 - Casos sin estado: nada de "en producción", "piloto" o "aprobado".
 - Voz de empresa: primera persona del plural ("implementamos"), nunca "yo"; sin precios.
 - Antes de publicar: nombres de clientes en `out/` = 0; "Excel" solo dentro de `<meta>`.
