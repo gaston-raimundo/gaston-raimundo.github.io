@@ -45,7 +45,19 @@ export interface Service {
   caseId?: CaseId;
   extra?: { title: string; text: string; href?: string; cta?: string };
   limits?: string;
+  screens?: Screen[];
 }
+
+export interface Screen {
+  capture: string;
+  width: number;
+  height: number;
+  title: string;
+  text: string;
+  alt: string;
+}
+
+export const screensNote = "Son maquetas propias con datos inventados. La aplicación de cada cliente se arma sobre su proceso.";
 
 export const services: Service[] = [
   {
@@ -142,6 +154,24 @@ export const services: Service[] = [
       "Roles y permisos por usuario; auditoría de cambios.",
     ],
     caseId: "C1",
+    screens: [
+      {
+        capture: "programacion/plan-pc",
+        width: 2200,
+        height: 1222,
+        title: "El plan de la semana, por línea",
+        text: "Cada orden muestra cuánto lleva producido. Si una se atrasa, el sistema estima cuándo termina y qué orden demora.",
+        alt: "Maqueta del plan semanal de tres líneas, de lunes a sábado. Una orden de galletas aparece atrasada, con 1.980 de 3.800 kg. Abajo, una tabla compara lo teórico con lo real de las órdenes en curso.",
+      },
+      {
+        capture: "programacion/teorico-real-pc",
+        width: 2200,
+        height: 972,
+        title: "Teórico y real, por día y por orden",
+        text: "Las órdenes se ordenan de mayor a menor desvío, para empezar por la que más se aparta del plan.",
+        alt: "Maqueta de la comparación entre teórico y real: barras de kilos por día con la marca del teórico, y una tabla de órdenes ordenada por desvío. Se produjo el 97,3 % del teórico.",
+      },
+    ],
   },
   {
     id: "S3",
@@ -236,6 +266,24 @@ export const services: Service[] = [
       "Exportación de reportes para reuniones de seguimiento.",
     ],
     caseId: "C4",
+    screens: [
+      {
+        capture: "gestion-kpis/direccion-pc",
+        width: 2200,
+        height: 1705,
+        title: "Lo que ve la dirección",
+        text: "El cumplimiento del plan contra el plazo, el indicador de cada área y las tareas demoradas con su motivo.",
+        alt: "Maqueta de la vista de dirección: 53 de las 60 tareas previstas están cumplidas. Una tabla muestra seis criterios con su indicador, su meta y los últimos diez días, y otra lista siete tareas demoradas con su motivo.",
+      },
+      {
+        capture: "gestion-kpis/carga-pc",
+        width: 2200,
+        height: 1392,
+        title: "Lo que carga cada área",
+        text: "Los indicadores del día y el estado de sus tareas. Una tarea demorada no se guarda sin su motivo.",
+        alt: "Maqueta de la carga diaria del área de mantenimiento: tres indicadores con su meta y cuatro tareas del plan marcadas como cumplidas o demoradas, con un campo para el motivo.",
+      },
+    ],
     extra: {
       title: "También para cadenas multisucursal",
       text: "La misma base sirve para seguir ventas, ticket promedio, quiebres de stock y objetivos por sucursal, con ranking y alertas.",

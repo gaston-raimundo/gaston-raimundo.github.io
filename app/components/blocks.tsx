@@ -4,12 +4,14 @@ import type { ReactNode } from "react";
 import {
   caseById,
   pillars,
+  screensNote,
   serviceById,
   site,
   workSteps,
   type Case,
   type CaseId,
   type Diagram,
+  type Screen,
   type Service,
   type Vertical,
 } from "../lib/content";
@@ -351,6 +353,40 @@ export function ArchitectureDiagram({ d }: { d: Diagram }) {
         <Image src={d.src} width={d.width} height={d.height} alt={d.alt} loading="lazy" className="h-auto w-full min-w-[960px]" />
       </div>
       <p className="-mt-4 text-sm text-muted lg:hidden">Deslizá el diagrama hacia el costado para verlo completo.</p>
+    </section>
+  );
+}
+
+export function Screens({ items }: { items: Screen[] }) {
+  return (
+    <section className="border-t border-line bg-white">
+      <div className="wrap flex flex-col gap-10 py-16">
+        <SectionHead eyebrow="CÓMO SE VE" title="Una pantalla para cada decisión." lead={screensNote} />
+        {items.map((s) => (
+          <figure key={s.capture} className="m-0 flex flex-col gap-4">
+            <figcaption className="flex max-w-[720px] flex-col gap-1">
+              <h3 className="text-xl font-bold">{s.title}</h3>
+              <p className="text-[15px] leading-relaxed text-muted">{s.text}</p>
+            </figcaption>
+            <div
+              role="region"
+              aria-label={s.title}
+              tabIndex={0}
+              className="overflow-x-auto rounded-card border border-line bg-white"
+            >
+              <Image
+                src={`/capturas/${s.capture}.webp`}
+                width={s.width}
+                height={s.height}
+                alt={s.alt}
+                loading="lazy"
+                className="h-auto w-full min-w-[1080px]"
+              />
+            </div>
+            <p className="-mt-1 text-sm text-muted xl:hidden">Deslizá la pantalla hacia el costado para verla completa.</p>
+          </figure>
+        ))}
+      </div>
     </section>
   );
 }

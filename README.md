@@ -22,6 +22,7 @@ public/
 ├── fonts/                  ← Inter y JetBrains Mono (OFL), WOFF2 latino (../marca/scripts/build-webfonts.py)
 ├── brand/                  ← logos SVG de ../marca
 ├── diagramas/              ← arquitectura S1 y S5, copiados de ../biinsights/materiales/diagramas/*-web.svg
+├── capturas/               ← maquetas de S2 y S4 (cd ../biinsights/materiales && npm run capturas:web)
 └── og/                     ← imágenes Open Graph (cd ../marca && npm run og)
 ```
 
