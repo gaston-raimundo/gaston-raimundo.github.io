@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { ArchitectureDiagram } from "../components/blocks";
 import VerticalTemplate from "../components/VerticalTemplate";
-import { searchMeta, verticalBySlug } from "../lib/content";
+import { diagrams, searchMeta, verticalBySlug } from "../lib/content";
 
 const v = verticalBySlug("tecnologia");
 
@@ -18,5 +19,9 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <VerticalTemplate v={v} />;
+  return (
+    <VerticalTemplate v={v}>
+      <ArchitectureDiagram d={diagrams.plataforma} />
+    </VerticalTemplate>
+  );
 }

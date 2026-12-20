@@ -1,8 +1,9 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { serviceById, type Vertical } from "../lib/content";
 import { CasesGrid, CtaBand, Faq, Flow, PageHero, SectionHead, WorkSteps } from "./blocks";
 
-export default function VerticalTemplate({ v }: { v: Vertical }) {
+export default function VerticalTemplate({ v, children }: { v: Vertical; children?: ReactNode }) {
   return (
     <>
       <PageHero
@@ -44,6 +45,8 @@ export default function VerticalTemplate({ v }: { v: Vertical }) {
           })}
         </div>
       </section>
+
+      {children}
 
       {v.path && (
         <section className="border-y border-line bg-white">
