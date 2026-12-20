@@ -177,12 +177,12 @@ export const services: Service[] = [
     id: "S3",
     slug: "captura-datos",
     href: "/soluciones/captura-datos",
-    title: "Captura de datos de planta",
+    title: "Captura de datos en planta",
     short:
       "Un servicio desatendido toma los registros de los equipos y los entrega por minuto al ERP, sin carga manual.",
     hero: {
       title: "Los tiempos de cada máquina, sin cargarlos a mano.",
-      text: "Implementamos un servicio que lee los registros que tus equipos ya guardan y genera los datos de proceso por máquina y por minuto, en el formato que pide tu ERP u OEE.",
+      text: "Automatizamos la captura de datos en planta: un servicio lee los registros que tus equipos ya guardan y genera los datos de proceso por máquina y por minuto, en el formato que pide tu ERP u OEE.",
     },
     forWho:
       "Plantas donde los equipos ya registran eventos en una base local, pero esos datos no llegan al ERP u OEE o se pasan a mano.",
@@ -730,7 +730,7 @@ export const nav = {
   soluciones: [
     { href: "/business-intelligence", label: "Business intelligence" },
     { href: "/soluciones/programacion-produccion", label: "Programación de producción" },
-    { href: "/soluciones/captura-datos", label: "Captura de datos de planta" },
+    { href: "/soluciones/captura-datos", label: "Captura de datos en planta" },
     { href: "/soluciones/gestion-kpis", label: "Gestión de KPIs" },
     { href: "/soluciones/plataforma-datos", label: "Plataforma de datos distribuida" },
   ],
@@ -755,8 +755,8 @@ export const searchMeta: Record<string, { description: string; keywords: string[
   },
   "/soluciones/captura-datos": {
     description:
-      "Captura automática de tiempos de máquina para el ERP u OEE, sin planillas ni carga manual en Excel, incluso con el servidor de planta sin internet.",
-    keywords: ["captura automática de datos de producción", "tiempos de máquina", "OEE", "integración ERP", "planilla de producción"],
+      "Captura de datos en planta: tiempos de máquina para el ERP u OEE, sin planillas ni carga manual en Excel, incluso con el servidor de planta sin internet.",
+    keywords: ["captura de datos en planta", "captura automática de datos de producción", "tiempos de máquina", "OEE", "integración ERP", "planilla de producción"],
   },
   "/soluciones/gestion-kpis": {
     description:

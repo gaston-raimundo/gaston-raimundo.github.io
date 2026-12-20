@@ -9,8 +9,9 @@ export interface Nota {
   title: string;
   description: string;
   date: string; // AAAA-MM-DD
+  updated?: string;
   service: ServiceId;
-  sections: { h?: string; p: string[]; list?: string[] }[];
+  sections: { h?: string; p: string[]; list?: string[]; formula?: string; example?: string }[];
 }
 
 export const notas: Nota[] = [
@@ -67,15 +68,24 @@ export const notas: Nota[] = [
   },
   {
     slug: "kpis-de-produccion-que-medir",
-    title: "KPIs de producción: los indicadores que toda planta debería medir",
+    title: "Indicadores y KPIs de producción: fórmulas y ejemplos",
     description:
-      "Los KPIs de producción más útiles para una planta industrial (cumplimiento del plan, OEE, paradas, rendimiento y calidad) y cómo obtenerlos de forma automática.",
+      "Qué métricas de producción conviene seguir en una planta industrial: cumplimiento del plan, OEE, paradas, rendimiento de materia prima y calidad, con la fórmula y un ejemplo de cada una.",
     date: "2026-11-13",
+    updated: "2026-12-20",
     service: "S4",
     sections: [
       {
         p: [
-          "Medir la producción no es difícil. Lo difícil es medir lo que sirve para decidir, con datos que lleguen a tiempo y en los que todos confíen. Estos son los indicadores que recomendamos como punto de partida para una planta industrial.",
+          "Medir la producción no es difícil. Lo difícil es medir lo que sirve para decidir, con datos que lleguen a tiempo y en los que todos confíen. Estos son los cinco indicadores de producción que recomendamos como punto de partida, con su fórmula y un ejemplo.",
+          "Todos los ejemplos usan el mismo turno, con números inventados: una línea de galletas con 450 minutos planificados de producción, un programa de 4.000 kg y una velocidad nominal de 10 kg por minuto.",
+        ],
+      },
+      {
+        h: "Métrica, indicador y KPI: en qué se diferencian",
+        p: [
+          "Una métrica es un dato medido: 3.572 kg buenos en el turno. Un indicador compara ese dato con una referencia: se cumplió el 89,3 % del programa. Un KPI es un indicador que la empresa elige para decidir, con una meta y un responsable.",
+          "La diferencia importa porque una planta puede tener cientos de métricas, pero solo unos pocos KPIs que alguien mire todos los días.",
         ],
       },
       {
@@ -83,29 +93,50 @@ export const notas: Nota[] = [
         p: [
           "Compara lo programado con lo producido, por línea, por producto y por turno. Es el indicador que más rápido muestra dónde está el problema, y el que más se pierde cuando la programación vive en un archivo y la producción real en otro.",
         ],
+        formula: "Cumplimiento = kilos buenos ÷ kilos programados × 100",
+        example: "3.572 kg buenos ÷ 4.000 kg programados = 89,3 %. Faltaron 428 kg para cumplir el programa.",
       },
       {
         h: "2. OEE (eficiencia general de los equipos)",
         p: [
-          "Combina disponibilidad, rendimiento y calidad en un solo número. Su valor no está en el porcentaje final sino en el desglose: indica si se pierde tiempo por paradas, por velocidad o por producto fuera de especificación.",
+          "Combina disponibilidad, rendimiento y calidad en un solo número. Su valor no está en el porcentaje final sino en el desglose: indica si se pierde por paradas, por velocidad o por producto fuera de especificación.",
         ],
+        formula: "OEE = disponibilidad × rendimiento × calidad",
+        example:
+          "La línea produjo 405 de los 450 minutos (90 %), hizo 3.645 de los 4.050 kg posibles en ese tiempo (90 %) y 3.572 kg salieron buenos (98 %). OEE = 0,90 × 0,90 × 0,98 = 79,4 %.",
       },
       {
         h: "3. Tiempo de parada y sus causas",
         p: [
-          "Cuánto estuvo parada cada máquina y por qué. Con el dato por minuto se puede separar una parada planificada de una falla, y detectar las causas que se repiten.",
+          "Cuánto estuvo parada cada máquina y por qué. Con el dato por minuto se puede separar una parada planificada de una falla, y detectar las causas que se repiten. Conviene mirar también cuántas paradas hubo: tres de 15 minutos y una de 45 suman lo mismo, pero no tienen la misma solución.",
         ],
+        formula: "Tiempo de parada = minutos de parada no planificada ÷ minutos planificados × 100",
+        example:
+          "45 ÷ 450 = 10 %. Fueron 3 paradas: duraron 15 minutos en promedio y hubo una cada 135 minutos de producción.",
       },
       {
         h: "4. Rendimiento de materia prima",
         p: [
-          "Cuánto producto terminado sale por cada unidad de materia prima. En plantas de alimentos, frutícolas y frigoríficas es uno de los indicadores con más impacto económico directo.",
+          "Cuánto producto terminado sale por cada unidad de materia prima. En plantas de alimentos, frutícolas y frigoríficas es uno de los indicadores con más impacto económico directo. La referencia es propia de cada producto, porque parte de la diferencia es del proceso, como el agua que se evapora en el horno.",
         ],
+        formula: "Rendimiento = kilos buenos ÷ kilos de materia prima × 100",
+        example: "3.572 kg buenos ÷ 4.200 kg de materia prima = 85 %. El 15 % restante es evaporación, recortes y descarte.",
       },
       {
         h: "5. Calidad y reprocesos",
         p: [
           "Porcentaje de producto rechazado o reprocesado, por línea y por lote. Cruzado con los datos de proceso permite encontrar qué condición de operación genera los desvíos.",
+        ],
+        formula: "Rechazo = kilos rechazados o reprocesados ÷ kilos producidos × 100",
+        example: "73 kg rechazados ÷ 3.645 kg producidos = 2 %.",
+      },
+      {
+        h: "Cada cuánto mirarlos",
+        p: ["No todos los indicadores de producción se usan en el mismo momento:"],
+        list: [
+          "Durante el turno: cumplimiento del plan y paradas, para corregir mientras se produce.",
+          "Todos los días: OEE y calidad, para revisar el turno anterior con los responsables.",
+          "Cada semana o cada mes: rendimiento de materia prima y tendencias, para decidir mejoras.",
         ],
       },
       {

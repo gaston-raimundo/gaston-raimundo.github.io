@@ -5,7 +5,7 @@ import { services } from "../lib/content";
 export const metadata: Metadata = {
   title: "Soluciones",
   description:
-    "Monitoreo de planta en tiempo real, programación de producción, captura de datos de planta, gestión de KPIs y plataformas de datos distribuidas.",
+    "Monitoreo de planta en tiempo real, programación de producción, captura de datos en planta, gestión de KPIs y plataformas de datos distribuidas.",
   alternates: { canonical: "/soluciones" },
   openGraph: { url: "/soluciones", images: [{ url: "/og/home.png", width: 1200, height: 630 }] },
 };

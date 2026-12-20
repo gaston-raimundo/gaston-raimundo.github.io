@@ -5,7 +5,7 @@ import { notas } from "./lib/notas";
 export const dynamic = "force-static";
 
 /** Fecha de la última actualización de las páginas fijas. Actualizar al cambiar contenido. */
-const SITE_UPDATED = "2026-11-13";
+const SITE_UPDATED = "2026-12-20";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
@@ -20,8 +20,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/notas",
     ...notas.map((n) => `/notas/${n.slug}`),
   ];
-  const notaDates = new Map(notas.map((n) => [`/notas/${n.slug}`, n.date]));
-  const lastNota = notas.map((n) => n.date).sort().at(-1) ?? SITE_UPDATED;
+  const notaDates = new Map(notas.map((n) => [`/notas/${n.slug}`, n.updated ?? n.date]));
+  const lastNota = notas.map((n) => n.updated ?? n.date).sort().at(-1) ?? SITE_UPDATED;
   return paths.map((p) => ({
     url: `${site.url}${p === "/" ? "" : p}`,
     lastModified: notaDates.get(p) ?? (p === "/notas" ? lastNota : SITE_UPDATED),
