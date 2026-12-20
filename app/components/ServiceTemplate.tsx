@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { caseById, site, type Service } from "../lib/content";
-import { CaseDetail, CheckList, CtaBand, Flow, JsonLd, PageHero, SectionHead, WorkSteps } from "./blocks";
+import { CaseDetail, CheckList, CtaBand, Flow, JsonLd, PageHero, Screens, SectionHead, WorkSteps } from "./blocks";
 
 /** Plantilla de página de servicio (fase 6 §6.3). */
 export default function ServiceTemplate({
@@ -63,6 +63,8 @@ export default function ServiceTemplate({
         <SectionHead eyebrow="QUÉ ENTREGAMOS" title="Lo que queda funcionando en tu operación." />
         <CheckList items={s.deliverables} />
       </section>
+
+      {s.screens && <Screens items={s.screens} />}
 
       <section className="border-y border-line bg-white">
         <div className="wrap flex flex-col gap-7 py-16">
