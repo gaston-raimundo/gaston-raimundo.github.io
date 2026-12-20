@@ -28,6 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
       description: n.description,
       url: `/notas/${n.slug}`,
       publishedTime: n.date,
+      modifiedTime: n.updated ?? n.date,
       authors: [site.name],
       images: [{ url: `/og/${s.slug}.png`, width: 1200, height: 630 }],
     },
@@ -45,6 +46,7 @@ export default async function NotaPage({ params }: { params: Promise<Params> }) 
     headline: n.title,
     description: n.description,
     datePublished: n.date,
+    dateModified: n.updated ?? n.date,
     inLanguage: "es-AR",
     author: { "@type": "Organization", name: site.name, url: site.url },
     publisher: { "@type": "Organization", name: site.name, logo: { "@type": "ImageObject", url: `${site.url}/brand/icon-512.png` } },
@@ -62,7 +64,7 @@ export default async function NotaPage({ params }: { params: Promise<Params> }) 
             ]}
           />
           <p className="eyebrow mt-8">
-            {formatDate(n.date)} · {site.name}
+            {n.updated ? `Actualizada el ${formatDate(n.updated)}` : formatDate(n.date)} · {site.name}
           </p>
           <h1 className="mt-4 text-[2rem] font-extrabold leading-[1.1] tracking-[-0.03em] sm:text-[2.75rem]">{n.title}</h1>
           <p className="lead mt-5">{n.description}</p>
@@ -79,6 +81,16 @@ export default async function NotaPage({ params }: { params: Promise<Params> }) 
                   {p}
                 </p>
               ))}
+              {sec.formula && (
+                <div className="flex flex-col gap-3 rounded-card border border-line bg-white p-5">
+                  <p className="font-mono text-[15px] leading-relaxed text-ink">{sec.formula}</p>
+                  {sec.example && (
+                    <p className="text-[15px] leading-relaxed text-steel">
+                      <strong className="text-ink">Ejemplo:</strong> {sec.example}
+                    </p>
+                  )}
+                </div>
+              )}
               {sec.list && (
                 <ol className="flex list-decimal flex-col gap-2 pl-6 text-[17px] leading-[1.7] text-steel marker:font-mono marker:text-accent-ink">
                   {sec.list.map((li) => (

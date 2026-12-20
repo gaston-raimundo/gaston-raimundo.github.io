@@ -7,7 +7,7 @@ import { formatDate, notas } from "../lib/notas";
 export const metadata: Metadata = {
   title: "Notas",
   description:
-    "Notas cortas sobre programación de producción, captura de datos de planta, monitoreo en tiempo real y plataformas de datos.",
+    "Notas cortas sobre programación de producción, captura de datos en planta, monitoreo en tiempo real y plataformas de datos.",
   alternates: { canonical: "/notas" },
   openGraph: { url: "/notas", images: [{ url: "/og/home.png", width: 1200, height: 630 }] },
 };
