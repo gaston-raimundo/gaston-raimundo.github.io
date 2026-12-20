@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import {
@@ -8,6 +9,7 @@ import {
   workSteps,
   type Case,
   type CaseId,
+  type Diagram,
   type Service,
   type Vertical,
 } from "../lib/content";
@@ -333,6 +335,23 @@ export function Flow({ steps, dark = false }: { steps: string[]; dark?: boolean 
         </li>
       ))}
     </ol>
+  );
+}
+
+export function ArchitectureDiagram({ d }: { d: Diagram }) {
+  return (
+    <section className="wrap flex flex-col gap-7 py-16">
+      <SectionHead eyebrow={d.eyebrow} title={d.title} lead={d.text} />
+      <div
+        role="region"
+        aria-label={`Diagrama: ${d.title}`}
+        tabIndex={0}
+        className="overflow-x-auto rounded-card border border-line bg-white p-3 sm:p-5"
+      >
+        <Image src={d.src} width={d.width} height={d.height} alt={d.alt} loading="lazy" className="h-auto w-full min-w-[960px]" />
+      </div>
+      <p className="-mt-4 text-sm text-muted lg:hidden">Deslizá el diagrama hacia el costado para verlo completo.</p>
+    </section>
   );
 }
 

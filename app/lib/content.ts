@@ -77,7 +77,7 @@ export const services: Service[] = [
       },
     ],
     deliverables: [
-      "Ingesta automática de PLCs y sensores (OPC UA / MQTT).",
+      "Ingesta automática de PLCs y sensores por OPC UA.",
       "Tablero web y app móvil con KPIs, telemetría en vivo y estado de líneas.",
       "Alertas automáticas: temperatura, vibración, falta de datos.",
       "Modo kiosco para pantallas de planta.",
@@ -87,11 +87,11 @@ export const services: Service[] = [
     flowNote:
       "El sistema lee los equipos, procesa los datos en tiempo real y los muestra a cada rol. No escribe nada en los PLCs.",
     technical: [
-      "Ingesta: OPC UA y MQTT hacia Apache Kafka.",
-      "Procesamiento: Spark Structured Streaming (normalización, KPIs, deduplicación).",
+      "Ingesta: lectura por OPC UA hacia Apache Kafka.",
+      "Procesamiento: Spark Structured Streaming valida y guarda cada lectura; un proceso diario arma los resúmenes por hora.",
       "Almacenamiento: Cassandra para el estado actual y Parquet para el histórico.",
-      "Acceso: API REST y WebSocket; app web y móvil (React Native).",
-      "Despliegue on-premise o híbrido con Docker y Kubernetes.",
+      "Acceso: API REST y WebSocket, que también evalúa las alertas; app web y móvil (React Native).",
+      "Despliegue con Docker en tus servidores.",
     ],
     caseId: "C3",
     limits:
@@ -296,6 +296,37 @@ export const services: Service[] = [
     },
   },
 ];
+
+export interface Diagram {
+  eyebrow: string;
+  title: string;
+  text: string;
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+}
+
+export const diagrams = {
+  faktori: {
+    eyebrow: "ARQUITECTURA",
+    title: "Del equipo a la pantalla, dentro de tus servidores.",
+    text: "Cada lectura entra por OPC UA, se valida, se guarda y llega al tablero, al teléfono y a las pantallas de planta. La línea naranja es el camino de los datos en vivo.",
+    src: "/diagramas/s1-faktori-web.svg",
+    width: 1272,
+    height: 395,
+    alt: "Arquitectura de Faktori. Los PLC y sensores se leen por OPC UA, solo lectura, y cada lectura pasa por Apache Kafka. Spark Structured Streaming la valida y la guarda en Cassandra (estado actual y últimas 24 horas) y en Parquet (histórico). Un ETL diario arma resúmenes por hora. Una API REST y WebSocket, con las alertas en PostgreSQL, alimenta el tablero web, la app móvil y el modo kiosco.",
+  },
+  plataforma: {
+    eyebrow: "ARQUITECTURA DE REFERENCIA",
+    title: "Una base común para streaming y procesos por lotes.",
+    text: "Es el punto de partida: en cada proyecto usamos las piezas que el volumen y el equipo justifican. La línea naranja es el camino en tiempo real.",
+    src: "/diagramas/s5-plataforma-de-datos-web.svg",
+    width: 1272,
+    height: 599,
+    alt: "Plataforma de datos distribuida. Bases de datos, aplicaciones, eventos y archivos entran por Apache Kafka o por extracción por lotes. Spark los procesa en streaming o por lotes y los guarda en Cassandra y en Parquet o Delta. Los consumen APIs, tableros y análisis. Airflow orquesta, Prometheus y Grafana observan, y se despliega con Docker y Kubernetes.",
+  },
+} satisfies Record<string, Diagram>;
 
 /** Funciones de Faktori (página /faktori y ficha de 2 páginas). */
 export const faktoriFeatures = [
@@ -518,7 +549,7 @@ export const verticals: Vertical[] = [
       },
       {
         q: "¿Hay que cambiar PLCs o comprar equipos nuevos?",
-        a: "No. El sistema se conecta a los equipos que ya existen por OPC UA o MQTT, o lee la base de datos donde los equipos ya registran sus eventos.",
+        a: "No. El sistema se conecta a los equipos que ya existen por OPC UA, o lee la base de datos donde los equipos ya registran sus eventos.",
       },
       {
         q: "¿Funciona si el servidor de planta no tiene internet?",

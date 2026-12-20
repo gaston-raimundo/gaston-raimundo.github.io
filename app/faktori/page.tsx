@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { SectionHead } from "../components/blocks";
+import { ArchitectureDiagram, SectionHead } from "../components/blocks";
 import FaktoriMock, { FaktoriMark } from "../components/FaktoriMock";
 import ServiceTemplate from "../components/ServiceTemplate";
-import { faktoriFeatures as features, serviceById } from "../lib/content";
+import { diagrams, faktoriFeatures as features, serviceById } from "../lib/content";
 
 const s = serviceById("S1");
 
@@ -31,7 +31,8 @@ export default function FaktoriPage() {
       }
       aside={<FaktoriMock />}
     >
-      <section className="wrap flex flex-col gap-8 py-16">
+      <ArchitectureDiagram d={diagrams.faktori} />
+      <section className="wrap flex flex-col gap-8 pb-16">
         <SectionHead
           eyebrow="FUNCIONES"
           title="Cada rol ve lo que necesita, donde lo necesita."
