@@ -153,7 +153,7 @@ export const notas: Nota[] = [
       {
         h: "De dónde salen los datos automáticamente",
         p: [
-          "En la mayoría de las plantas los equipos ya registran cada evento (arranque, parada, cambio de fase, conteo) en un PLC, un SCADA o una base de datos local. El trabajo consiste en leer esos eventos, sin modificar nada en el sistema original, y transformarlos en tiempos por máquina y por minuto.",
+          "En la mayoría de las plantas los equipos ya registran cada evento (arranque, parada, cambio de fase, conteo) en el propio equipo, en el SCADA o en una base de datos local. El trabajo consiste en leer esos eventos, sin modificar nada en el sistema original, y transformarlos en tiempos por máquina y por minuto.",
           "Esto funciona incluso cuando la red de planta no tiene internet: el servicio de captura corre dentro de la planta y entrega los datos al ERP o al sistema de OEE en el formato que ya saben leer.",
         ],
       },
@@ -217,7 +217,7 @@ export const notas: Nota[] = [
         list: [
           "Relevamos las fórmulas y las documentamos: qué calcula cada una, de dónde sale cada dato y quién lo carga.",
           "Implementamos esa lógica en un motor de fórmulas configurable dentro de una aplicación web con base de datos, y la probamos contra los resultados de la hoja original.",
-          "Sumamos lo que la hoja no podía hacer bien: teórico vs. real diario, histórico, inventario, usuarios con roles e importación por CSV.",
+          "Sumamos lo que la hoja no podía hacer bien: teórico vs. real diario, histórico, inventario, usuarios con roles e importación de archivos.",
         ],
       },
       {
@@ -244,7 +244,7 @@ export const notas: Nota[] = [
       {
         h: "Dónde están los datos",
         p: [
-          "Los equipos modernos de envasado y de proceso suelen guardar sus eventos (inicio, fin, paradas, cambios de producto) en una base SQL Server u otra base local. Lo primero que hacemos es identificar qué tabla registra cada fase del proceso y cómo se relacionan los registros con el lote o el producto.",
+          "Los equipos modernos de envasado y de proceso suelen guardar sus eventos (inicio, fin, paradas, cambios de producto) en una base de datos local. Lo primero que hacemos es identificar qué tabla registra cada fase del proceso y cómo se relacionan los registros con el lote o el producto.",
         ],
       },
       {
@@ -254,13 +254,13 @@ export const notas: Nota[] = [
           "Una consulta que lee los eventos de los equipos cada minuto, sin modificar nada en la base original.",
           "Una transformación que arma un registro por máquina, por lote y por fase, con su inicio y su fin.",
           "Una salida en el formato que pide el ERP u OEE: un archivo o una tabla que el sistema ya sabe leer.",
-          "Un contenedor que se reinicia solo y una tarea programada del sistema operativo que lo vigila.",
+          "Un control que vigila el servicio y lo reinicia solo si se detiene.",
         ],
       },
       {
         h: "La instalación sin conexión",
         p: [
-          "Como el servidor no tiene internet, todo lo que el servicio necesita viaja empaquetado: la imagen del contenedor, las dependencias y el driver de la base de datos. La instalación se hace con un procedimiento documentado paso a paso, que puede seguir alguien de sistemas de la planta.",
+          "Como el servidor no tiene internet, todo lo que el servicio necesita viaja en un solo paquete. La instalación se hace con un procedimiento documentado paso a paso, que puede seguir alguien de sistemas de la planta.",
         ],
       },
       {

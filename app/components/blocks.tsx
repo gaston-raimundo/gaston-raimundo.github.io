@@ -211,7 +211,7 @@ export function CaseCard({ c }: { c: Case }) {
   );
 }
 
-/** Caso completo: Contexto · Desafío · Solución · Resultado · Stack. */
+/** Caso completo: Contexto · Desafío · Solución · Resultado · Qué se implementó. */
 export function CaseDetail({ c, headingLevel = 3 }: { c: Case; headingLevel?: 2 | 3 }) {
   const H = headingLevel === 2 ? "h2" : "h3";
   const service = serviceById(c.service);
@@ -240,8 +240,8 @@ export function CaseDetail({ c, headingLevel = 3 }: { c: Case; headingLevel?: 2 
           </div>
         ))}
       </dl>
-      <ul className="mt-6 flex flex-wrap gap-2" aria-label="Stack">
-        {c.stack.map((t) => (
+      <ul className="mt-6 flex flex-wrap gap-2" aria-label="Qué se implementó">
+        {c.implemented.map((t) => (
           <li key={t} className="rounded-md border border-line bg-paper px-2.5 py-1 font-mono text-xs text-steel">
             {t}
           </li>

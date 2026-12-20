@@ -98,7 +98,7 @@ export default function Home() {
               Datos reales de tu fábrica.
             </h2>
             <p className="lead">
-              Conectamos PLCs y sensores con un tablero web, una app móvil y pantallas de planta. Alertas
+              Conectamos equipos y sensores con un tablero web, una app móvil y pantallas de planta. Alertas
               automáticas e histórico para reportes. Lee los datos de tu SCADA: no lo reemplaza.
             </p>
             <Link href="/faktori" className="btn self-start">

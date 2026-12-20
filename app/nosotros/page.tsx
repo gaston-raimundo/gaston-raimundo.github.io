@@ -17,8 +17,8 @@ const principles = [
     text: "Empezamos por entender cómo trabaja tu equipo. La herramienta se elige después, y la más simple que resuelva gana.",
   },
   {
-    title: "Lo que construimos es tuyo",
-    text: "Código, datos, documentación e infraestructura quedan en manos del cliente. Sin licencias que renovar ni dependencia de un proveedor.",
+    title: "Lo que hacemos a medida es tuyo",
+    text: "Código, datos, documentación e infraestructura quedan en manos del cliente, sin dependencia de un proveedor.",
   },
   {
     title: "Fases que se cierran",
@@ -26,7 +26,7 @@ const principles = [
   },
 ];
 
-const lab = ["Proxmox", "Docker", "Kubernetes (k3s)", "Kafka", "Spark", "Cassandra", "Prometheus", "Grafana"];
+const lab = ["Captura en tiempo real", "Procesamiento de grandes volúmenes", "Almacenamiento distribuido", "Monitoreo", "Instalación y actualización"];
 
 export default function NosotrosPage() {
   return (
@@ -72,9 +72,9 @@ export default function NosotrosPage() {
           <SectionHead
             eyebrow="LABORATORIO"
             title="Cada arquitectura se prueba antes de llegar a un cliente."
-            lead="Mantenemos un laboratorio propio donde probamos las arquitecturas de datos distribuidos, las versiones nuevas de cada herramienta y los procedimientos de despliegue."
+            lead="Mantenemos un laboratorio propio donde probamos las arquitecturas de datos distribuidos, las actualizaciones y los procedimientos de instalación."
           />
-          <ul className="flex flex-wrap gap-2" aria-label="Herramientas del laboratorio">
+          <ul className="flex flex-wrap gap-2" aria-label="Qué probamos en el laboratorio">
             {lab.map((t) => (
               <li key={t} className="rounded-md border border-line bg-paper px-3 py-1.5 font-mono text-[13px] text-steel">
                 {t}
